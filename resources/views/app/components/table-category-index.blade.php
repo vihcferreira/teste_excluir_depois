@@ -32,9 +32,13 @@
                         <tr>
                             <td>{{ $category->id }}</td>
                             <td>
-                                <a href="{{ route('categories.show', $category->id) }}">
+                                @can('view', $category)
+                                    <a href="{{ route('categories.show', $category->id) }}">
+                                        {{ $category->name }}
+                                    </a>
+                                @else
                                     {{ $category->name }}
-                                </a>
+                                @endcan
                             </td>
                             <td>
                                 @if($category->image)
@@ -43,9 +47,13 @@
                                     <span class="text-muted">Sem imagem</span>
                                 @endif
                             <td>
-                                <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-outline-primary">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </a>
+                                @can('update', $category)
+                                    <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-outline-primary">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                @else
+                                    <button class="btn btn-outline-secondary" disabled><i class="fa-solid fa-pen-to-square"></i></button>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach

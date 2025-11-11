@@ -26,6 +26,7 @@ class ReminderRequest extends FormRequest
             'description' => 'nullable|string',
             'remind_at' => 'required|date_format:Y-m-d\TH:i',
             'done' => 'required|boolean',
+            'category_id' => 'required|exists:categories,id',
         ];
     }
 
@@ -40,6 +41,8 @@ class ReminderRequest extends FormRequest
             'remind_at.date_format' => 'A data e hora do lembrete devem estar no formato AAAA-MM-DDThh:mm.',
             'done.required' => 'O campo "feito" é obrigatório.',
             'done.boolean' => 'O campo "feito" deve ser verdadeiro ou falso.',
+            'category_id.required' => 'A categoria é obrigatória.',
+            'category_id.exists' => 'A categoria selecionada é inválida.',
         ];
     }
 }

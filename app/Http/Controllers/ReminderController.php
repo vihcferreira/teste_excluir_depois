@@ -2,22 +2,36 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Role;
 use App\Http\Requests\ReminderRequest;
+use App\Models\Category;
 use App\Models\Reminder;
 use Illuminate\Http\Request;
 
 class ReminderController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Reminder::class, 'reminder');
+    }
+
     /**
      * Display a listing of the resource.
      * Exibe uma lista de todos os recursos.
      */
     public function index()
     {
-        // busca os lembretes com o método paginate
-        $reminders = Reminder::orderBy('remind_at', 'desc')->paginate(5);
+        // cria uma query base
+        $query = Reminder::query()->with('category');
 
-        // retorna a view com os lembretes
+        // se o usuário não for admin, filtra pelos lembretes do usuário autenticado
+        if(auth()->user()->role !== Role::Admin){
+            $query->where('user_id', auth()->id());
+        }
+
+        // ordena por data de criação e pagina os resultados
+        $reminders = $query->latest()->paginate(10);
+
         return view('app.reminders.index', compact('reminders'));
     }
 
@@ -27,7 +41,8 @@ class ReminderController extends Controller
      */
     public function create()
     {
-        return view('app.reminders.create');
+        $categories = Category::orderBy('name')->get(['id', 'name']); // ORM: Eloquent
+        return view('app.reminders.create', compact('categories'));
     }
 
     /**
@@ -36,13 +51,10 @@ class ReminderController extends Controller
      */
     public function store(ReminderRequest $request)
     {
-        // valida a requisição
+
         $data = $request->validated();
-
-        // cadastra no banco de dados
+        $data['user_id'] = auth()->id(); // atribui o ID do usuário autenticado
         Reminder::create($data);
-
-        // redireciona em caso de sucesso
         return redirect()->route('reminders.create')->with('success', 'Lembrete cadastrado com sucesso!');
     }
 
@@ -51,6 +63,9 @@ class ReminderController extends Controller
      */
     public function show(Reminder $reminder)
     {
+
+        $reminder->load('category'); // carrega a categoria relacionada
+
         // retorna a view com o lembrete
         return view('app.reminders.show', compact('reminder'));
     }
@@ -60,8 +75,9 @@ class ReminderController extends Controller
      */
     public function edit(Reminder $reminder)
     {
+        $categories = Category::orderBy('name')->get(['id', 'name']); // ORM: Eloquent
         // retorna a view com o lembrete
-        return view('app.reminders.edit', compact('reminder'));
+        return view('app.reminders.edit', compact('reminder', 'categories'));
     }
 
     /**
@@ -69,13 +85,9 @@ class ReminderController extends Controller
      */
     public function update(ReminderRequest $request, Reminder $reminder)
     {
-        // valida a requisição
         $data = $request->validated();
-
-        // atualiza o lembrete no banco de dados
+        unset($data['user_id']); // remove o user_id dos dados validados
         $reminder->update($data);
-
-        // redireciona em caso de sucesso
         return redirect()->route('reminders.edit', $reminder)->with('success', 'Lembrete atualizado com sucesso!');
     }
 

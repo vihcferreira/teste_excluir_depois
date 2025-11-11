@@ -3,6 +3,6 @@
 @section('title', 'Cadastrar Lembrete')
 
 @section('content')
-    @component('app.components.form-reminder-create')
+    @component('app.components.form-reminder-create', ['categories' => $categories])
     @endcomponent
 @endsection

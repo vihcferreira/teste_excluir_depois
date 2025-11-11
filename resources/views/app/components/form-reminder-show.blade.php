@@ -21,6 +21,7 @@
             <div class="card-body">
                 <h3 class="card-title">{{ $reminder->title }}</h3>
                 <p class="card-text">{{ $reminder->description }}</p>
+                <p class="card-text"><strong>Categoria: </strong> {{ $reminder->category->name }}</p>
                 <p class="card-text">
                     <strong>Data e Hora: </strong> {{ $reminder->remind_at->format('d/m/Y H:i') }}
                 </p>

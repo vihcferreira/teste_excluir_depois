@@ -28,13 +28,28 @@
                     <label for="description">Descrição</label>
                 </div>
                 @error('description')
-                <div class="text-danger">{{ $message }}</div>
+                    <div class="text-danger">{{ $message }}</div>
                 @enderror
+
+                <div class="mb-3">
+                    <label for="category_id" class="form-label">Categoria</label>
+                    <select id="category_id" name="category_id" class="form-select" required>
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}" @selected(old('category_id', $reminder->category_id) == $cat->id)>
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('category_id')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+
                 <div class="form-floating mb-3">
                     <input type="datetime-local" class="form-control" id="remind_at" name="remind_at" value="{{ old('remind_at', $reminder->remind_at ? $reminder->remind_at->format('Y-m-d\TH:i') : null) }}">
                     <label for="remind_at">Data e Hora</label>
                     @error('remind_at')
-                    <div class="text-danger">{{ $message }}</div>
+                        <div class="text-danger">{{ $message }}</div>
                     @enderror
                 </div>
                 <input type="hidden" id="done" name="done" value="{{ old('done', $reminder->done ? '1' : '0') }}">

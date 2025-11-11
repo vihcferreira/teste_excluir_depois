@@ -13,8 +13,12 @@
                         Categorias
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="{{ route('categories.create') }}">Cadastrar</a></li>
-                        <li><a class="dropdown-item" href="{{ route('categories.index') }}">Visualizar</a></li>
+                        @can('create', App\Models\Category::class)
+                            <li><a class="dropdown-item" href="{{ route('categories.create') }}">Cadastrar</a></li>
+                        @endcan
+                        @can('view-any', App\Models\Category::class)
+                            <li><a class="dropdown-item" href="{{ route('categories.index') }}">Visualizar</a></li>
+                        @endcan
                     </ul>
                 </li>
                 <li class="nav-item dropdown">
@@ -22,8 +26,12 @@
                         Lembretes
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="{{ route('reminders.create') }}">Cadastrar</a></li>
-                        <li><a class="dropdown-item" href="{{ route('reminders.index') }}">Visualizar</a></li>
+                        @can('create', App\Models\Reminder::class)
+                            <li><a class="dropdown-item" href="{{ route('reminders.create') }}">Cadastrar</a></li>
+                        @endcan
+                        @can('view-any', App\Models\Reminder::class)
+                            <li><a class="dropdown-item" href="{{ route('reminders.index') }}">Visualizar</a></li>
+                        @endcan
                     </ul>
                 </li>
             </ul>
